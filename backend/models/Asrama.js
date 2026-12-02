@@ -15,6 +15,12 @@ const Asrama = sequelize.define(
       type: DataTypes.STRING(5),
       allowNull: false,
       unique: { msg: 'Kode gedung sudah dipakai' }, // awalan nomor kamar, misal "A" untuk kamar A-203
+      set(value) {
+        this.setDataValue('kode', typeof value === 'string' ? value.trim().toUpperCase() : value);
+      },
+      validate: {
+        is: { args: /^[A-Z]{1,3}$/, msg: 'Kode gedung harus 1–3 huruf' },
+      },
     },
     // internasional menerima penghuni laki-laki & perempuan (satu kamar tetap satu jenis kelamin)
     jenis: {

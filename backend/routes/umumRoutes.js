@@ -5,7 +5,6 @@ const asrama = require('../controllers/asramaController');
 const { dashboard } = require('../controllers/dashboardController');
 const laporan = require('../controllers/laporanController');
 const notifikasi = require('../controllers/notifikasiController');
-const dalamPengembangan = require('../middlewares/dalamPengembangan');
 
 router.use(protect);
 
@@ -15,13 +14,13 @@ router.get('/asrama', asrama.list);
 router.get('/asrama/:id', asrama.detail);
 router.get('/asrama/:id/kamar', allow('admin'), asrama.kamar);
 
-// gedung & kamar — kelola data sedang dalam pengembangan
-router.post('/asrama', allow('admin'), dalamPengembangan);
-router.put('/asrama/:id', allow('admin'), dalamPengembangan);
-router.delete('/asrama/:id', allow('admin'), dalamPengembangan);
-router.post('/asrama/:id/kamar', allow('admin'), dalamPengembangan);
-router.put('/kamar/:id', allow('admin'), dalamPengembangan);
-router.delete('/kamar/:id', allow('admin'), dalamPengembangan);
+// gedung & kamar — kelola gedung & kamar (khusus admin)
+router.post('/asrama', allow('admin'), asrama.create);
+router.put('/asrama/:id', allow('admin'), asrama.update);
+router.delete('/asrama/:id', allow('admin'), asrama.remove);
+router.post('/asrama/:id/kamar', allow('admin'), asrama.tambahKamar);
+router.put('/kamar/:id', allow('admin'), asrama.ubahKamar);
+router.delete('/kamar/:id', allow('admin'), asrama.hapusKamar);
 
 // laporan rekap kehadiran
 router.get('/laporan/rekap', allow('fasil', 'admin'), laporan.rekap);

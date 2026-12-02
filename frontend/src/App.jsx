@@ -10,6 +10,8 @@ import Riwayat from './pages/penghuni/Riwayat'
 import DashboardFasil from './pages/fasil/Dashboard'
 import DataPresensi from './pages/fasil/DataPresensi'
 import DashboardAdmin from './pages/admin/Dashboard'
+import Asrama from './pages/admin/Asrama'
+import DetailAsrama from './pages/admin/DetailAsrama'
 import DataAkun from './pages/admin/DataAkun'
 import FormAkun from './pages/admin/FormAkun'
 import PerizinanPenghuni from './pages/penghuni/Perizinan'
@@ -17,10 +19,6 @@ import AjukanIzin from './pages/penghuni/AjukanIzin'
 import PerizinanFasil from './pages/fasil/Perizinan'
 import Laporan from './pages/fasil/Laporan'
 import DetailIzin from './pages/DetailIzin'
-import DalamPengembangan from './components/DalamPengembangan'
-
-// Modul yang sedang dikerjakan ulang (Gedung & Kamar)
-const asrama = <DalamPengembangan title="Gedung & Kamar" subtitle="Kelola gedung asrama dan kamar" />
 
 // Halaman yang hanya boleh dibuka role tertentu
 function Only({ roles, children }) {
@@ -63,7 +61,8 @@ export default function App() {
 
         <Route path="/data-presensi" element={<Only roles={['fasil', 'admin']}><DataPresensi /></Only>} />
         <Route path="/laporan" element={<Only roles={['fasil', 'admin']}><Laporan /></Only>} />
-        <Route path="/asrama/*" element={<Only roles={['admin']}>{asrama}</Only>} />
+        <Route path="/asrama" element={<Only roles={['admin']}><Asrama /></Only>} />
+        <Route path="/asrama/:id" element={<Only roles={['admin']}><DetailAsrama /></Only>} />
 
         <Route path="/penghuni" element={<Only roles={['admin']}><DataAkun key="penghuni" role="penghuni" /></Only>} />
         <Route path="/penghuni/tambah" element={<Only roles={['admin']}><FormAkun key="penghuni" role="penghuni" /></Only>} />
