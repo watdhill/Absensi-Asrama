@@ -15,11 +15,11 @@ import FormAkun from './pages/admin/FormAkun'
 import PerizinanPenghuni from './pages/penghuni/Perizinan'
 import AjukanIzin from './pages/penghuni/AjukanIzin'
 import PerizinanFasil from './pages/fasil/Perizinan'
+import Laporan from './pages/fasil/Laporan'
 import DetailIzin from './pages/DetailIzin'
 import DalamPengembangan from './components/DalamPengembangan'
 
-// Modul yang sedang dikerjakan ulang (Laporan, Gedung & Kamar)
-const laporan = <DalamPengembangan title="Laporan Kehadiran" subtitle="Rekap kehadiran bulanan penghuni" />
+// Modul yang sedang dikerjakan ulang (Gedung & Kamar)
 const asrama = <DalamPengembangan title="Gedung & Kamar" subtitle="Kelola gedung asrama dan kamar" />
 
 // Halaman yang hanya boleh dibuka role tertentu
@@ -62,7 +62,7 @@ export default function App() {
         <Route path="/perizinan/:id" element={<DetailIzin />} />
 
         <Route path="/data-presensi" element={<Only roles={['fasil', 'admin']}><DataPresensi /></Only>} />
-        <Route path="/laporan" element={<Only roles={['fasil', 'admin']}>{laporan}</Only>} />
+        <Route path="/laporan" element={<Only roles={['fasil', 'admin']}><Laporan /></Only>} />
         <Route path="/asrama/*" element={<Only roles={['admin']}>{asrama}</Only>} />
 
         <Route path="/penghuni" element={<Only roles={['admin']}><DataAkun key="penghuni" role="penghuni" /></Only>} />
